@@ -1,0 +1,34 @@
+# burl-skills-library
+
+Plugin marketplace for Claude Code and Codex. Both read the catalog at `.claude-plugin/marketplace.json`.
+
+| Plugin | What it does |
+|--------|--------------|
+| `obsidian-vault-ingest` | Daily Morning Run for the obsidian-m3 vault: Teams transcripts, wiki ingest, calendar and daily note, and the Priorities-Status epic refresh. |
+
+## Claude Code
+
+```bash
+claude plugin marketplace add elite-guy5/burl-skills-library
+claude plugin install obsidian-vault-ingest@burl-skills-library
+```
+
+Update: `claude plugin marketplace update burl-skills-library`, then `claude plugin update <plugin>@burl-skills-library`, and restart Claude Code.
+
+## Codex
+
+```bash
+codex plugin marketplace add elite-guy5/burl-skills-library
+codex plugin add obsidian-vault-ingest@burl-skills-library
+```
+
+Update: `codex plugin marketplace upgrade burl-skills-library`.
+
+## Add a plugin
+
+1. Create `plugins/<plugin-name>/.claude-plugin/plugin.json` and put skills at `plugins/<plugin-name>/skills/<skill-name>/SKILL.md`.
+2. Add an entry to `.claude-plugin/marketplace.json` with `"source": "./plugins/<plugin-name>"`.
+3. Bump `version` in `plugin.json` on every change. Installed copies only update when the version changes.
+4. Run `claude plugin validate .` before pushing.
+
+Do not add a second catalog at `.agents/plugins/marketplace.json`: Codex reads that path first and would ignore the shared one.

@@ -1,0 +1,14 @@
+{
+  "name": "burl-skills-library",
+  "description": "Personal Claude Code and Codex plugins and skills.",
+  "owner": {
+    "name": "Burl Johnson"
+  },
+  "plugins": [
+    {
+      "name": "obsidian-vault-ingest",
+      "source": "./plugins/obsidian-vault-ingest",
+      "description": "Daily Morning Run for the obsidian-m3 vault: Teams transcripts, wiki ingest, calendar and daily note, and the Priorities-Status epic refresh."
+    }
+  ]
+}
