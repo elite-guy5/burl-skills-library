@@ -230,6 +230,8 @@ Merge or create PR
 Clean up branch
 ```
 
-The remote is GitHub (`elite-guy5/burl-skills-library`). Pushes need git
-credentials for the `elite-guy5` account; the `gh` login `m3ac-johnsonb` is
-refused with a 403.
+The remote is GitHub (`elite-guy5/burl-skills-library`). The `gh` login
+`m3ac-johnsonb` is a collaborator with push access. If git has no GitHub
+credential helper configured, push with
+`git -c credential.helper='!gh auth git-credential' push origin main`, or run
+`gh auth setup-git` once.
