@@ -5,6 +5,7 @@ Plugin marketplace for Claude Code and Codex. Both read the catalog at `.claude-
 | Plugin | What it does |
 |--------|--------------|
 | `obsidian-vault-ingest` | Daily Morning Run for the obsidian-m3 vault: Teams transcripts, wiki ingest, calendar and daily note, and the Priorities-Status epic refresh. |
+| `weekly-pr-review-patterns` | Weekly retro on the automated AI code reviewer for the M3LLC Data and Analytics ADO project: closed PRs, coverage gaps, false positives and duplicates, written to a dated Obsidian report. Read-only in ADO. Needs the `az` CLI (azure-devops extension) and `jq`. |
 
 ## Claude Code
 

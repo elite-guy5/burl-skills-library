@@ -9,6 +9,11 @@
       "name": "obsidian-vault-ingest",
       "source": "./plugins/obsidian-vault-ingest",
       "description": "Daily Morning Run for the obsidian-m3 vault: Teams transcripts, wiki ingest, calendar and daily note, and the Priorities-Status epic refresh."
+    },
+    {
+      "name": "weekly-pr-review-patterns",
+      "source": "./plugins/weekly-pr-review-patterns",
+      "description": "Weekly retro on the automated AI code reviewer for the M3LLC Data and Analytics ADO project, written to an Obsidian report."
     }
   ]
 }

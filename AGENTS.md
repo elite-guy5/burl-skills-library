@@ -30,10 +30,11 @@
 |------|------------|
 | `.claude-plugin/marketplace.json` | Catalog named `burl-skills-library`. Claude Code and Codex both read it |
 | `plugins/obsidian-vault-ingest/` | One skill: the daily Morning Run for the obsidian-m3 vault (Obsidian, Microsoft 365, Todoist and Azure DevOps MCP tools) |
+| `plugins/weekly-pr-review-patterns/` | One skill plus zsh `scripts/` (`az` CLI and `jq`) and a report template in `references/`. Weekly retro on the ADO AI code reviewer; read-only in ADO, writes one Obsidian report |
 | `README.md` | Install, update and add-a-plugin steps for both CLIs |
 | `file` | Leftover placeholder from the first commit. Not part of the marketplace |
 
-Current versions: `obsidian-vault-ingest` 0.1.0. Each folder name matches the
+Current versions: `obsidian-vault-ingest` 0.1.0, `weekly-pr-review-patterns` 0.1.0. Each folder name matches the
 plugin's `name` in `plugin.json` and in `marketplace.json`.
 
 How the marketplace works:
