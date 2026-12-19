@@ -1,2 +1,21 @@
+# OS and editor
 .DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+
+# Secrets
+.env
+.env.*
+
+# Machine-local agent settings (.claude/settings.json stays committed)
 .claude/settings.local.json
+
+# Python caches from bundled plugin scripts
+__pycache__/
+*.py[cod]
+
+# Logs and generated output
+*.log
+*.skill
