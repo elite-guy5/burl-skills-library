@@ -34,7 +34,7 @@
 | `README.md` | Install, update and add-a-plugin steps for both CLIs |
 | `file` | Leftover placeholder from the first commit. Not part of the marketplace |
 
-Current versions: `obsidian-vault-ingest` 0.1.0, `weekly-pr-review-patterns` 0.1.1. Each folder name matches the
+Current versions: `obsidian-vault-ingest` 0.1.0, `weekly-pr-review-patterns` 0.1.2. Each folder name matches the
 plugin's `name` in `plugin.json` and in `marketplace.json`.
 
 How the marketplace works:

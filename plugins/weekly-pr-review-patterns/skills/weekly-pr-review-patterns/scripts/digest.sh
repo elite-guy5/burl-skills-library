@@ -4,6 +4,7 @@
 # PR titles, descriptions and comments are author-written, so each one is wrapped in
 # <<untrusted-NONCE>> ... <</untrusted-NONCE>> with a per-run random nonce that the text cannot predict.
 # The bot is matched by its identity id, not its display name, which other identities could copy.
+# Only the bot prints as [BOT]; everyone else prints as [user:<name>] with brackets stripped, so no name can pass as the bot.
 # Usage: digest.sh <outdir>   (BOT_ID env overrides the reviewer's identity id)
 set -u
 D=${1:?usage: digest.sh <outdir>}
@@ -21,5 +22,5 @@ for f in "$D"/*.pr.json; do
     | select(any(.comments[]; .commentType=="text"))
     | "  -- thread \(.id) status=\(.status // "n/a") file=\(.threadContext.filePath // "-")",
       (.comments[] | select(.commentType=="text")
-        | "     [\(if .author.id==$bot then "BOT" else (.author.displayName|.[0:20]) end)] \((.content // "")|gsub("\\s+";" ")|.[0:(if test("Automated Code Review") then 900 else 450 end)]|u)")' "$D/$id.threads.json"
+        | "     [\(if .author.id==$bot then "BOT" else "user:\(.author.displayName // "?"|gsub("[\\[\\]]";"")|gsub("\\s+";" ")|.[0:20])" end)] \((.content // "")|gsub("\\s+";" ")|.[0:(if test("Automated Code Review") then 900 else 450 end)]|u)")' "$D/$id.threads.json"
 done
