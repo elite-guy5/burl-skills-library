@@ -1,6 +1,6 @@
 {
   "name": "weekly-pr-review-patterns",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Weekly retro on the automated AI code reviewer for the M3LLC Data and Analytics ADO project: closed PRs, coverage gaps, false positives and duplicates, written to an Obsidian report.",
   "author": {
     "name": "Burl Johnson"
