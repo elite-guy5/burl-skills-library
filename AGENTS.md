@@ -231,7 +231,9 @@ Clean up branch
 ```
 
 The remote is GitHub (`elite-guy5/burl-skills-library`). The `gh` login
-`m3ac-johnsonb` is a collaborator with push access. If git has no GitHub
-credential helper configured, push with
-`git -c credential.helper='!gh auth git-credential' push origin main`, or run
-`gh auth setup-git` once.
+`m3ac-johnsonb` is a collaborator with push access. Push with
+`git push origin main`. `gh auth setup-git` has made `gh` the only credential
+helper for github.com, so Git Credential Manager no longer opens a sign-in
+window. If that window appears again, rerun `gh auth setup-git`. Do not add
+`-c credential.helper=...` to the push: it adds a helper after GCM instead of
+replacing it.
