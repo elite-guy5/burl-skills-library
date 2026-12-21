@@ -23,7 +23,7 @@ codex plugin marketplace add elite-guy5/burl-skills-library
 codex plugin add obsidian-vault-ingest@burl-skills-library
 ```
 
-Update: `codex plugin marketplace upgrade burl-skills-library`.
+Update: `codex plugin marketplace upgrade burl-skills-library`, then `codex plugin add <plugin>@burl-skills-library`, and restart Codex.
 
 ## Add a plugin
 
