@@ -109,19 +109,21 @@ Re-read CLAUDE.md's `### Morning Run` steps 3 to 9 before starting.
    - **`Now/Next DE Team Sync` and `Now/Next AI Team Sync`:** create no meeting note. Link the bullet to `[[2. Projects/Priorities-Status|Priorities-Status]]`.
 2. **Convert times** from UTC to Eastern.
 3. **Create meeting note files** at `4. Meetings/Meeting Notes/YYYY-MM/YYYY.MM.DD/[Short Name].md`, skipping any that exist. Each starts with a single `> [[5. wiki/tasks|→ Full task list]]` line, then the header (date, time, type, organizer, attendees, location) and empty `## Notes`, `## Decisions`, `## Follow-up` sections. No `## Action Items` checklist.
-4. **Daily note:** move every dated root daily note older than today into `1. Daily Notes/YYYY-MM/` (`vault_move` updates links). If `1. Daily Notes/YYYY-MM-DD.md` does not exist, create it from `1. Daily Notes/1. Daily Notes.md`, matching that template's dash layout exactly (`----**YESTERDAY**----` / `----**TODAY**----` with plain bulleted Meetings and Tasks lists, then Blockers). **Never use a markdown table.** If the note exists (including an untouched auto-created blank template), keep user-written content and update only the blocks below.
+4. **Daily note:** move every dated root daily note older than today into `1. Daily Notes/YYYY-MM/` (`vault_move` updates links). If `1. Daily Notes/YYYY-MM-DD.md` does not exist, create it from `1. Daily Notes/1. Daily Notes.md`, matching that template's dash layout exactly (`----**YESTERDAY**----` / `----**TODAY**----` with plain bulleted Meetings and Tasks lists, then a `-----` divider and a `Task Backlog` list, then Blockers). **Never use a markdown table.** If the note exists (including an untouched auto-created blank template), keep user-written content and update only the blocks below.
 5. **`----**YESTERDAY**----` block:**
    - Link the previous daily note in its new `YYYY-MM/` location.
    - **Meetings:** yesterday's qualifying meetings pulled fresh from the calendar, excluding every 1:1, formatted `H:MM–H:MM AM/PM - Meeting Name`. Append `- [[...\|notes]]` only if that meeting's note still exists after cleanup.
    - **Tasks:** one bullet per task, never a semicolon-joined line:
      1. M3 Todoist completions: `find-activity` with `objectType: task`, `eventType: completed`, `initiatorId` set to the user, `projectId` set to M3, and `dateFrom`/`dateTo` spanning yesterday in the user's timezone.
-     2. Items checked `[x]` in yesterday's note's `----**TODAY**----` Tasks list.
-     3. Still-open overdue M3 tasks: `find-tasks-by-date` with `overdueOption: overdue-only`, keeping only tasks whose `projectId` is M3, each formatted `Overdue: <task name> (due YYYY-MM-DD)` after the completed bullets.
+     2. Items checked `[x]` in yesterday's note's `----**TODAY**----` Tasks list or its `Task Backlog` list.
+     3. Worked on: every item still unchecked `[ ]` in yesterday's note's `----**TODAY**----` Tasks list (not the `Task Backlog`), as the line's text without the checkbox, after the completed bullets.
+     4. Still-open overdue M3 tasks: `find-tasks-by-date` with `overdueOption: overdue-only`, keeping only tasks whose `projectId` is M3, each formatted `Overdue: <task name> (due YYYY-MM-DD)` after the worked-on bullets.
 
-     Dedupe across sources, including repeat events of a recurring task. If nothing was completed, write `No M3 Todoist tasks were completed on YYYY-MM-DD`; overdue bullets still follow it.
+     Dedupe across sources, including repeat events of a recurring task. If nothing was completed, write `No M3 Todoist tasks were completed on YYYY-MM-DD`; worked-on and overdue bullets still follow it.
 6. **`----**TODAY**----` block:**
    - **Meetings:** chronological, `H:MM–H:MM AM/PM - Meeting Name - [[4. Meetings/Meeting Notes/YYYY-MM/YYYY.MM.DD/Short Name\|notes]]`, with the People-note link for the 1:1 exceptions and the Priorities-Status link for Now/Next syncs. With no qualifying meetings, write a single `No meetings today` bullet.
-   - **Tasks:** the `[[tasks|→ Full task list]]` line first, then every item still unchecked `[ ]` in yesterday's TODAY Tasks list, in the same order and including separators such as `---`. With nothing to carry, write `- [ ] Task`.
+   - **Tasks:** the `[[tasks|→ Full task list]]` line first, then every item still unchecked `[ ]` in yesterday's TODAY Tasks list, in the same order. With nothing to carry, write `- [ ] Task`.
+   - **Task Backlog:** after the `-----` divider, every item still unchecked `[ ]` in yesterday's `Task Backlog`, in the same order. Never move items between Tasks and Task Backlog; Burl does that by hand. With nothing to carry, write `- [ ] Task`.
    - **Blockers:** every unchecked blocker from yesterday's note, keeping its group labels. With nothing to carry, write `- [ ] Blocker`.
    - Carried-forward lines are plain text. The Todoist bridge was retired 2026-12-11: do not add, preserve-and-move, or reattach Todoist sync markup (the sync tag, id markers, bridge links), and leave any markup in older notes as it is.
    - Never add a `_Skipped: ..._` line; put skip reasons in the log.
@@ -164,7 +166,7 @@ Always run it, after Part B and before logging. It is a one-way mirror into the 
 ## Failure handling
 
 - **Calendar connector missing or erroring:** Part T cannot run; list it as not run. Still create or update the daily note: TODAY Meetings gets the `No meetings today` empty state, and no meeting notes are created. For YESTERDAY Meetings, fall back to the previous daily note's TODAY Meetings list (excluding 1:1s) and say so in the log. Flag the failure prominently in the log and report, and say that the empty TODAY list may be wrong.
-- **Todoist unavailable after a retry:** still pull `[x]` items from yesterday's daily note. Only if that is empty too, write `Todoist lookup unavailable this run`. Flag it either way.
+- **Todoist unavailable after a retry:** still pull `[x]` and worked-on items from yesterday's daily note. Only if that is empty too, write `Todoist lookup unavailable this run`. Flag it either way.
 - **Azure DevOps unavailable:** leave the Priorities-Status section untouched and flag it.
 - **Source-file edit denied by the permission classifier:** do not retry or work around it. Record the task in `tasks.md` as normal, log the blocked edit for a later backfill, and continue. (Deleting an empty meeting note is different: retry once.)
 
