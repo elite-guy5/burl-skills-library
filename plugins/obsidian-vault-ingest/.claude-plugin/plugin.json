@@ -1,6 +1,6 @@
 {
   "name": "obsidian-vault-ingest",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Daily Morning Run for the obsidian-m3 vault: Teams transcripts, wiki ingest, calendar and daily note, and the Priorities-Status epic refresh.",
   "author": {
     "name": "Burl Johnson"
