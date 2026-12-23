@@ -14,6 +14,16 @@
       "name": "weekly-pr-review-patterns",
       "source": "./plugins/weekly-pr-review-patterns",
       "description": "Weekly retro on the automated AI code reviewer for the M3LLC Data and Analytics ADO project, written to an Obsidian report."
+    },
+    {
+      "name": "humanizer",
+      "source": "./plugins/humanizer",
+      "description": "Remove signs of AI-generated writing from text, based on Wikipedia's \"Signs of AI writing\" guide."
+    },
+    {
+      "name": "resume-screener",
+      "source": "./plugins/resume-screener",
+      "description": "Screen and score candidate resumes against a job description, with scorecards and a ranked recommendation table."
     }
   ]
 }

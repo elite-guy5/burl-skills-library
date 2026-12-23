@@ -1,0 +1,8 @@
+{
+  "name": "resume-screener",
+  "version": "0.1.0",
+  "description": "Screen and score candidate resumes against a job description, with scorecards and a ranked recommendation table.",
+  "author": {
+    "name": "Burl Johnson"
+  }
+}
