@@ -19,6 +19,11 @@
       "name": "resume-screener",
       "source": "./plugins/resume-screener",
       "description": "Screen and score candidate resumes against a job description, with scorecards and a ranked recommendation table."
+    },
+    {
+      "name": "verify",
+      "source": "./plugins/verify",
+      "description": "Verify a code change end to end: run the project's own checks, exercise the changed behavior, and report the evidence."
     }
   ]
 }

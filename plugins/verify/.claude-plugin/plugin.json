@@ -1,0 +1,8 @@
+{
+  "name": "verify",
+  "version": "0.1.0",
+  "description": "Verify a code change end to end: run the project's own checks, exercise the changed behavior, and report the evidence.",
+  "author": {
+    "name": "Burl Johnson"
+  }
+}

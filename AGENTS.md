@@ -32,10 +32,12 @@
 | `plugins/obsidian-vault-ingest/` | One skill: the daily Morning Run for the obsidian-m3 vault (Obsidian, Microsoft 365, Todoist and Azure DevOps MCP tools) |
 | `plugins/weekly-pr-review-patterns/` | One skill plus zsh `scripts/` (`az` CLI and `jq`) and a report template in `references/`. Weekly retro on the ADO AI code reviewer; read-only in ADO, writes one Obsidian report |
 | `plugins/resume-screener/` | One skill. Keep its examples fictional: this repo is public |
+| `plugins/verify/` | One skill. General end-to-end verification for any project; defers to a project's own verify skill |
+| `.claude/skills/verify/` | Project skill, not a published plugin. Verifies changes to this repo, with `scripts/check_catalog.py` and its unit tests |
 | `README.md` | Install, update and add-a-plugin steps for both CLIs |
 | `file` | Leftover placeholder from the first commit. Not part of the marketplace |
 
-Current versions: `obsidian-vault-ingest` 0.1.1, `weekly-pr-review-patterns` 0.1.2, `resume-screener` 0.1.0. Each folder name matches the
+Current versions: `obsidian-vault-ingest` 0.1.1, `weekly-pr-review-patterns` 0.1.2, `resume-screener` 0.1.0, `verify` 0.1.0. Each folder name matches the
 plugin's `name` in `plugin.json` and in `marketplace.json`.
 
 How the marketplace works:
@@ -65,7 +67,7 @@ How the marketplace works:
 | Task | Command |
 |------|---------|
 | **Build** | None. Plugins ship as source |
-| **Test** | No test suite. Run `claude plugin validate .` from the repo root (marketplace and every plugin) and `claude plugin validate ./plugins/<plugin>` for a single plugin |
+| **Test** | Follow `.claude/skills/verify/SKILL.md`. No plugin test suite. Run `claude plugin validate .` from the repo root (marketplace and every plugin) and `claude plugin validate ./plugins/<plugin>` for a single plugin |
 | **Format** | No formatter configured. Keep JSON valid: `python3 -m json.tool <file>.json` |
 | **Lint / Typecheck** | `claude plugin validate` (above) |
 | **Run** | Try a plugin without installing it: `claude --plugin-dir ./plugins/<plugin>`. Test installs without touching your own setup: `CLAUDE_CONFIG_DIR=<tmp> claude plugin marketplace add "$PWD"` then `claude plugin install <plugin>@burl-skills-library`; for Codex, `CODEX_HOME=<tmp> codex plugin marketplace add "$PWD"` then `codex plugin add <plugin>@burl-skills-library` |
